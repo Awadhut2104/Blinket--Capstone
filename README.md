@@ -22,7 +22,7 @@ The estimates in `outputs/part_c_results.txt` describe separate model scenarios.
 
 ## Reproduce the analysis
 
-Use Python 3.9 or newer. Run the following commands in order from the repository root, where `helpers.py` is located. On Windows, use `python` in place of `python3` if that is the name of your Python 3 interpreter.
+Use Python 3.12 with the pinned versions in `requirements.txt`. Run the following commands in order from the repository root, where `helpers.py` is located. On Windows, use `python` in place of `python3` if that is the name of your Python 3 interpreter.
 
 ```sh
 python3 -m pip install -r requirements.txt
@@ -61,7 +61,7 @@ Morning covers hours 06–10, lunch 11–14, afternoon 15–18 and evening 19–
 
 | Part | Files |
 |---|---|
-| A · Definitions and cleaning | `docs/kpi_tree.md`, `docs/ data_dictionary.md` (current filename includes a leading space), `outputs/fingerprint.txt`, `outputs/part_a_results.txt` |
+| A · Definitions and cleaning | `docs/kpi_tree.md`, `docs/data_dictionary.md`, `outputs/fingerprint.txt`, `outputs/part_a_results.txt` |
 | B · Bottlenecks and one-tailed Welch tests | `docs/part_b_findings.md`, `outputs/part_b_results.txt`, `outputs/part_b_cell_table.csv`, `outputs/part_b_band_table.csv`, `outputs/part_b_category_table.csv`, `outputs/part_b_cluster_table.csv` |
 | C · Regression and pilot design | `docs/part_c_findings.md`, `outputs/part_c_results.txt`, `outputs/part_c_regression.csv`, `outputs/part_c_residual_by_cluster.csv` |
 | D · Assistant and verification | `agent/agent_spec.md`, `agent/grounding_pack.md`, `agent/baseline_run.md`, `agent/run_1.md`, `agent/verification_log.md` |
@@ -69,6 +69,6 @@ Morning covers hours 06–10, lunch 11–14, afternoon 15–18 and evening 19–
 
 ## AI assistance disclosure
 
-- **Analysis code.** ChatGPT and Google Gemini assisted with the Python work for Parts A–C. The scripts cover cleaning and metrics in `code/part_a.py`, group comparisons and tests in `code/part_b.py`, and modelling and scenario estimates in `code/part_c.py`. The tool-by-tool breakdown was not recorded here. The assignment supplied `generate_data.py` and `helpers.py` unchanged.
+- **Analysis code.** ChatGPT and Google Gemini assisted with the Python work for Parts A–C. The scripts cover cleaning and metrics in `code/part_a.py`, group comparisons and tests in `code/part_b.py`, and modelling and scenario estimates in `code/part_c.py`. ChatGPT Plus also helped align the analysis code with the requested pandas conventions, format the Part A and B tables and pin the tested package versions. The assignment supplied `generate_data.py` and `helpers.py` unchanged.
 - **Recorded chat runs.** Both the baseline and guided conversations used the free tier of Google Gemini. The baseline used the question alone. The guided conversation supplied the agent specification and grounding pack before repeating the question.
 - **Additional assistance.** ChatGPT Plus helped revise the specification and grounding pack, assemble the transcripts, check claims against the outputs, draft the verification log, chart specifications, executive memo and this README, rerun the analysis and commit files to GitHub. This paid assistance extended beyond the two free Gemini conversations.
