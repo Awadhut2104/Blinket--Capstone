@@ -26,6 +26,10 @@ def clean_category(text):
     return t.title()                  # capitalise Each Word
 
 
+def indicator(condition):
+    return int(condition)
+
+
 def get_hour(ts):
     return int(ts[11:13])             # characters 11-12 of the timestamp text are the hour
 
@@ -80,10 +84,10 @@ def clean_orders():
     df["order_date"] = pd.to_datetime(df["order_ts"]).dt.normalize()
     df["order_hour"] = df["order_ts"].map(get_hour)
     df["band"] = df["order_hour"].map(get_band)
-    df["on_time"] = (df["delivery_min"] <= 10).astype(int)
-    df["on_time_strict"] = (df["delivery_min"] < 10).astype(int)
-    df["fruits_veg"] = (df["category"] == "Fruits & Vegetables").astype(int)
-    df["evening_peak"] = (df["band"] == "Evening").astype(int)
+    df["on_time"] = (df["delivery_min"] <= 10).map(indicator)
+    df["on_time_strict"] = (df["delivery_min"] < 10).map(indicator)
+    df["fruits_veg"] = (df["category"] == "Fruits & Vegetables").map(indicator)
+    df["evening_peak"] = (df["band"] == "Evening").map(indicator)
 
     # The remaining results
     r["distinct_order_dates"] = count_distinct(df["order_date"])

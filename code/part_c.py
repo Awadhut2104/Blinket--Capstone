@@ -51,13 +51,16 @@ if __name__ == "__main__":
         "fruits_veg_picking": coef["fruits_veg"] * part_a["fruits_veg_orders"],
         "shorter_radius_0_5km": coef["distance_km"] * 0.5 * n_final,
     }
-    ranked = sorted(fixes.items(), key=lambda item: item[1], reverse=True)
+    ranked = sorted(fixes, key=fixes.get, reverse=True)
     for i in range(3):
-        r["fix_rank_" + str(i + 1)] = ranked[i][0]
-        r["fix_rank_" + str(i + 1) + "_minutes_saved"] = ranked[i][1]
+        r["fix_rank_" + str(i + 1)] = ranked[i]
+        r["fix_rank_" + str(i + 1) + "_minutes_saved"] = fixes[ranked[i]]
 
     # ----- C.2: what the model misses (residuals) -----
-    df["prediction"] = df.apply(lambda row: predict_row(row, coef, final_predictors), axis=1)
+    def predict_delivery(row):
+        return predict_row(row, coef, final_predictors)
+
+    df["prediction"] = df.apply(predict_delivery, axis=1)
     df["residual"] = df["delivery_min"] - df["prediction"]
     residual_by_cluster = df.groupby("cluster")["residual"].mean().sort_values(ascending=False)
     residual_by_cluster.to_csv("outputs/part_c_residual_by_cluster.csv",

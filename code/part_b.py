@@ -56,8 +56,11 @@ if __name__ == "__main__":
     r["lowest_cluster"] = cluster_table.index[0]
     r["lowest_cluster_on_time_pct"] = cluster_table["on_time_pct"].iloc[0]
 
-    top3 = list(cell_table.index[:3])
-    in_bottleneck = df["cell"].isin(top3)
+    in_bottleneck = (
+        (df["cell"] == r["bottleneck_1"])
+        | (df["cell"] == r["bottleneck_2"])
+        | (df["cell"] == r["bottleneck_3"])
+    )
     r["bottleneck_orders"] = int(in_bottleneck.sum())
 
     # ----- B.2: Test 1, bottleneck versus the rest -----
