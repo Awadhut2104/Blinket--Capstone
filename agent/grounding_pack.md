@@ -1,6 +1,8 @@
-# Grounding Pack: facts and rules for the SLA Insight Assistant
+# Grounding Pack: Facts and Rules for the SLA Insight Assistant
 
-The assistant must treat the facts below as true and use only them. The data is synthetic, a four-week order extract from 5 October to 1 November 2026. An order is **on time** when `delivery_min <= 10`.
+The assistant must treat the facts below as true and use only them. All data in this project is synthetic—a four-week order extract from 5 October to 1 November 2026—and does not reflect Blinkit's actual operational performance.
+
+For SLA reporting, an order is **on time** under the standard rule when `delivery_min <= 10`. As a sensitivity check, the strict rule (`< 10` minutes) produces a lower on-time rate (65.0905% versus 77.9025% overall).
 
 ## 1. Grounding data
 
@@ -25,10 +27,10 @@ The assistant must treat the facts below as true and use only them. The data is 
 
 ## 2. Decision guidelines
 
-1. **Read a ranking as an estimate, not a promise.** Minutes saved come from a regression that explains a share of delivery-time variation measured by R-squared 0.6790. Always say "estimated", and note that the largest estimate is not automatically the first fix: the shorter-radius fix assumes a 0.5 km cut for every order, which is hard to do, so the recommended priority puts evening-peak capacity first.
-2. **Use 0.05 as the rejection threshold for a prespecified test.** Test 1 rejects H0, but because the three cells were selected for being worst, the p-value overstates the evidence. Say so.
-3. **Failing to reject is not proof of equality.** Thane and Powai show no clear difference (p = 0.2697), which does not prove they perform the same.
-4. **Never recommend on one number alone.** For each fix give its estimated minutes saved and the relevant evidence or feasibility constraint. The tests compare groups of orders. Neither tests an intervention.
-5. **Separate where from why.** The cell tables show where delivery is slow, not why. Where the data cannot show a cause, write "cause unknown". No fix specifically targets Whitefield at lunch, and Andheri's extra slowness is unexplained.
-6. **Always state the boundary rule.** "Within 10 minutes" means `<= 10`. Under the strict rule `< 10` the on-time rate is 65.0905%, not 77.9025%.
-7. **Test before a full rollout.** The first fix should be tested in a randomised A/B experiment of extra evening rider capacity, with H0, H1 and alpha set in advance.
+1. **Read a ranking as an estimate, not a promise.** Estimated minutes saved come from a regression model (an associational statistical model, not proof of causation) whose R-squared of 0.6790 shows the share of delivery-time variation it explains. Always use the word "estimated", and note that the largest estimate does not automatically come first: cutting the delivery radius by 0.5 km for every order is operationally difficult, so the recommended priority places evening-peak capacity first.
+2. **Use 0.05 as the rejection threshold for a prespecified test.** Test 1 rejects H0, but because the three bottleneck cells were selected after seeing they were the worst performers, the p-value overstates the evidence. State that limitation clearly.
+3. **Failing to reject is not proof of equality.** Thane and Powai show no statistically clear difference (p = 0.2697), which does not prove their performance is equal.
+4. **Never recommend on one number alone.** Pair each fix's estimated minutes saved with its supporting evidence or operational feasibility constraint. Both hypothesis tests compare order groups and neither tests an actual intervention.
+5. **Separate where from why.** Cell tables show where delays occur, not why. Where cause cannot be established from the data, write "cause unknown". No proposed fix specifically targets Whitefield at lunch, and Andheri's extra slowness (mean residual +0.9345 minutes) remains unexplained.
+6. **Always state the boundary rule.** "Within 10 minutes" means `<= 10` minutes. Under the strict sensitivity rule (`< 10` minutes), the overall on-time rate is 65.0905%, not 77.9025%.
+7. **Test before a full rollout.** Validate the top-priority fix (extra evening rider capacity) using a randomised A/B experiment with H0, H1, and alpha set in advance.
