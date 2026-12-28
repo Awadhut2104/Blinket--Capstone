@@ -18,7 +18,7 @@ Sources are `outputs/part_a_results.txt`, `outputs/part_b_cell_table.csv` and th
 | 2 | Improve fruit and vegetable picking | 2960.5123 | This category has the lowest on-time rate at 62.8239%. Measure picking time to test the explanation. |
 | 3 | Assess a 0.5 km reduction in average delivery distance | 9028.5037 | The largest estimate depends on a network-wide distance reduction. Check how many customers would lose coverage. |
 
-The estimates in `outputs/part_c_results.txt` describe separate model scenarios. The priority order in `docs/part_c_findings.md` also considers feasibility. The regression cannot establish how much delay extra riders would prevent. Investigate Whitefield lunch separately, cause unknown.
+The estimates in `outputs/part_c_results.txt` describe separate model scenarios. The priority order in `docs/part_c_findings.md` also considers feasibility. Regression cannot prove how much delay extra riders would prevent. Investigate Whitefield lunch separately, cause unknown.
 
 ## Reproduce the analysis
 
@@ -32,7 +32,7 @@ python3 code/part_b.py
 python3 code/part_c.py
 ```
 
-The generator writes `data/orders_raw.csv` locally. Leave the generated `data/` directory out of Git. Part A writes the fingerprint and cleaning results. Parts B and C each import `clean_orders()` from Part A and rebuild the same sample. The scripts recreate the text and CSV files in `outputs/`. The written findings and chat transcripts are separate records.
+The generator writes `data/orders_raw.csv` locally. Keep the generated `data/` directory out of Git. Part A writes the fingerprint and cleaning results. Parts B and C each import `clean_orders()` from Part A and rebuild the same sample. The scripts recreate the text and CSV files in `outputs/`. Written findings and chat transcripts stay separate.
 
 The reproduction check used Python 3.12.16, pandas 2.2.3, NumPy 2.3.5 and SciPy 1.17.0. Starting without generated data or outputs, the run reproduced all ten committed output files byte for byte.
 
@@ -48,14 +48,14 @@ sum of store_id = 59229
 
 ### Why the cleaning rules run in this order
 
-1. **Exact duplicates.** Counting and removing 60 repeated rows from 9060 raw rows while keeping the first occurrence preserves order and prevents duplicate demand from affecting the metrics.
-2. **Defect counts.** Counting missing times, impossible values and distinct raw spellings on the 9000 remaining rows before any correction preserves an audit trail without counting duplicate defects twice.
+1. **Exact duplicates.** Counting and removing 60 repeated rows from 9060 raw rows while keeping the first occurrence preserves order and stops duplicate demand from affecting metrics.
+2. **Defect counts.** Counting missing times, impossible values and distinct raw spellings on the 9000 remaining rows before any correction keeps an audit trail without double-counting defects.
 3. **Text standardisation.** Trimming spaces, mapping cluster aliases and standardising category case and conjunctions keeps equivalent labels together across 6 clusters and 5 categories.
-4. **Impossible values.** To limit the influence of typing errors, the script computed both valid-column medians on the deduplicated rows before either replacement, then replaced 23 delivery times above 90 minutes with 9.0000 minutes and 42 distances above 10 km with 1.8000 km.
-5. **Missing delivery times.** Excluding 266 blanks leaves 8734 observed outcomes and avoids assigning invented delivery times that could bias the on-time rate.
-6. **Derived fields.** A common date, hour, time band, pair of SLA indicators and category and evening flags keep the same definitions across the group comparisons and regression.
+4. **Impossible values.** To limit the effect of typing errors, the script calculated both valid-column medians on the deduplicated rows before either replacement, then replaced 23 delivery times above 90 minutes with 9.0000 minutes and 42 distances above 10 km with 1.8000 km.
+5. **Missing delivery times.** Excluding 266 blanks leaves 8734 observed outcomes and avoids inventing delivery times that could bias the on-time rate.
+6. **Derived fields.** A shared date, hour, time band, pair of SLA indicators and category and evening flags keep definitions consistent across group comparisons and regression.
 
-Morning covers hours 06–10, lunch 11–14, afternoon 15–18 and evening 19–22, including both endpoints. The primary rule counts deliveries at exactly 10 minutes as on time. The strict rule excludes them, reducing the rate to 65.0905%. The gap is 77.9025 − 65.0905 = 12.8120 percentage points.
+Morning covers hours 06–10, lunch 11–14, afternoon 15–18 and evening 19–22, including both endpoints. The primary rule counts deliveries at exactly 10 minutes as on time (`<= 10` minutes). The strict rule excludes them (`< 10` minutes), lowering the rate to 65.0905%. The gap is 77.9025 − 65.0905 = 12.8120 percentage points.
 
 ## Where to find the evidence
 
@@ -69,6 +69,6 @@ Morning covers hours 06–10, lunch 11–14, afternoon 15–18 and evening 19–
 
 ## AI assistance disclosure
 
-- **Analysis code.** ChatGPT and Google Gemini assisted with the Python work for Parts A–C. The scripts cover cleaning and metrics in `code/part_a.py`, group comparisons and tests in `code/part_b.py`, and modelling and scenario estimates in `code/part_c.py`. ChatGPT Plus also helped align the analysis code with the requested pandas conventions, format the Part A and B tables and pin the tested package versions. The assignment supplied `generate_data.py` and `helpers.py` unchanged.
-- **Recorded chat runs.** Both the baseline and guided conversations used the free tier of Google Gemini. The baseline used the question alone. The guided conversation supplied the agent specification and grounding pack before repeating the question.
-- **Additional assistance.** ChatGPT Plus helped revise the specification and grounding pack, assemble the transcripts, check claims against the outputs, draft the verification log, chart specifications, executive memo and this README, rerun the analysis and commit files to GitHub. This paid assistance extended beyond the two free Gemini conversations.
+- **Analysis code.** ChatGPT and Google Gemini assisted with Python coding for Parts A–C. Scripts cover cleaning and metrics in `code/part_a.py`, group comparisons and tests in `code/part_b.py`, and modelling and scenario estimates in `code/part_c.py`. ChatGPT Plus also helped align analysis code with requested pandas conventions, format the Part A and B tables and pin tested package versions. The supplied `generate_data.py` and `helpers.py` were preserved unchanged.
+- **Recorded chat runs.** Both the baseline and guided conversations used the free tier of Google Gemini. The baseline used the question alone. The guided conversation supplied `agent/agent_spec.md` and `agent/grounding_pack.md` before repeating the question.
+- **Additional assistance.** ChatGPT Plus helped revise `agent/agent_spec.md` and `agent/grounding_pack.md`, assemble transcripts, check claims against outputs, draft `agent/verification_log.md`, `docs/chart_spec.md`, `docs/executive_memo.md` and this `README.md`, rerun the analysis and commit files to GitHub. It also helped review and correct `docs/kpi_tree.md`, `docs/data_dictionary.md`, `docs/part_b_findings.md` and `docs/part_c_findings.md`. Free Gemini helped simplify and revise several project documents, including this `README.md`. The paid assistance extended beyond the two recorded free Gemini conversations.
