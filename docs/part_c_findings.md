@@ -20,15 +20,15 @@ The final model (R² = 0.6790 on 8734 orders) sizes the three candidate fixes. T
 
 ## (b) Full model versus final model
 
-In the full model, the coefficient on `riders_per_open_order` is +0.2662, which says more riders per open order goes with slower delivery. That makes no business sense. The reason is that riders per open order and `evening_peak` are almost the same signal: their correlation is -0.9607, far above the 0.70 limit. When two inputs overlap this much, the model cannot tell them apart, and one of them can get a wrong-looking coefficient.
+In the full model, the coefficient on `riders_per_open_order` is +0.2662. Taken at face value, this suggests that more riders per open order are associated with slower delivery. However, the correlation between `riders_per_open_order` and `evening_peak` is -0.9607. Its absolute value, 0.9607, exceeds the 0.70 threshold. This overlap makes it difficult to separate the two associations and may explain the unexpected sign.
 
 Dropping riders per open order is reasonable for two reasons. It follows demand rather than being a lever that operations set directly, and it duplicates `evening_peak`. The cost is almost nothing: R² moves from 0.6792 to 0.6790, a drop of 0.0002. The evening-peak coefficient is 2.7852 in the full model and 2.5454 in the final model, and the final one is the one used to size the fixes. The correlation between `items` and `distance_km` is -0.0158, so those two do not overlap.
 
 ## (c) The flagged cluster and the limits of the model
 
-Andheri is flagged: its mean residual is +0.9345 minutes, above the +0.5 threshold. This means that Andheri orders are on average about 0.93 minutes slower than the model predicts from items, distance, evening peak and category. Something specific to Andheri is missing from the model, which is a lurking variable (cause unknown). No other cluster is flagged; Koramangala is the next highest at 0.3145.
+Andheri is the only cluster whose mean residual exceeds the +0.5 minute threshold. Its mean residual of +0.9345 minutes means deliveries took 0.9345 minutes longer on average than the model predicted from item count, distance, evening peak and category. The model leaves this gap unexplained (cause unknown). Koramangala has the next highest mean residual at +0.3145 minutes.
 
-The model also leaves part of the variation unexplained: 1 - 0.6790 = 0.3210, so about 32% of the variation in delivery time is not explained. The model is therefore a guide for ranking fixes, not an exact forecast of savings.
+The unexplained share of variation in delivery time is 1 − 0.6790 = 0.3210. Use the model to rank fixes for testing. Actual savings may differ from the estimates.
 
 ## (d) How to test the first fix as a randomised A/B experiment
 

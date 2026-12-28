@@ -24,7 +24,7 @@ A cluster-level average alone would have hidden a pattern. Whitefield has a clus
 
 ## (c) Why `<= 10` and `< 10` give different rates
 
-on_time_pct counts an order that takes exactly 10 minutes as on time (77.9025). on_time_pct_strict does not (65.0905). The gap is 77.9025 - 65.0905 = 12.8120 percentage points of orders, which are the orders that took exactly 10 minutes. "Within 10 minutes" must therefore be written down as <= 10 or < 10, because the same data gives a headline of about 78% under one reading and about 65% under the other.
+The standard rule (`delivery_min <= 10`) counts deliveries at exactly 10 minutes as on time and gives an on-time rate of 77.9025% (`on_time_pct`). The strict rule (`delivery_min < 10`) excludes those deliveries and gives 65.0905% (`on_time_pct_strict`). The gap of 77.9025 − 65.0905 = 12.8120 percentage points comes entirely from orders delivered at exactly 10 minutes.
 
 ## (d) Test 1: bottleneck orders versus the rest
 
