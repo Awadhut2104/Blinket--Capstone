@@ -1,21 +1,21 @@
 # Test extra evening riders in Andheri and Koramangala
 
-**To the Regional Operations Director, Mumbai and Bengaluru**
+**To: Regional Operations Director, Mumbai and Bengaluru**
 
 ## Problem
 
-Please approve a trial of extra evening riders in both cities. Across four weeks of synthetic orders, 77.9025% arrived within 10 minutes. In Mumbai, only 8.2627% of Andheri evening orders met that promise. In Bengaluru, the rate fell to 30.5785% in Koramangala evenings and 51.4986% at lunchtime in Whitefield. An evening trial addresses two of these three gaps.
+Please approve a trial of extra evening riders in Mumbai and Bengaluru. In a synthetic four-week dataset, 77.9025% of orders met the 10-minute delivery SLA. Performance dropped sharply in three segments: Andheri evenings (8.2627%), Koramangala evenings (30.5785%), and Whitefield lunch (51.4986%). An evening capacity trial targets the two weakest segments and tests whether extra riders improve on-time delivery.
 
 ## Challenge
 
-After removing 60 duplicate rows, we excluded 266 orders with missing delivery times. If late orders were more likely to have missing times, the reported success rate could be too high.
+Two data quality issues require caution. After removing 60 duplicate rows, 266 orders with missing delivery times were excluded. If delayed orders were more likely to lack timestamps, the reported on-time rate may be overstated.
 
-We selected the weakest groups and tested them on the same orders. That makes the statistical evidence look stronger than it is. Across all time bands, Andheri deliveries averaged 0.9345 minutes longer than predicted (cause unknown).
+Selecting the weakest segments before testing them on the same sample also makes the statistical evidence appear stronger than it is. In addition, Andheri deliveries averaged 0.9345 minutes longer than predicted across all time bands (cause unknown). These associations do not prove causation.
 
 ## Resolution
 
-1. **Test evening capacity first.** Eliminating the entire evening delay estimated by the model would save 7017.7456 minutes over four weeks. If picking queues account for most of the delay, extra riders may make little difference.
-2. **Improve fruit and vegetable picking next.** Only 62.8239% of these orders arrived on time. Estimated saving over four weeks is 2960.5123 minutes.
-3. **Review delivery boundaries last.** The largest estimate, 9028.5037 minutes over four weeks, assumes every trip can be shortened by 0.5 km. Check whether that would exclude customers.
+1. **Test additional evening rider capacity first.** Model-based estimates suggest removing the evening delay could save 7017.7456 minutes over four weeks. However, extra riders may provide limited improvement if picking queues cause most evening delays.
+2. **Improve fruit and vegetable picking second.** Only 62.8239% of these orders arrived within 10 minutes. Estimated savings are 2960.5123 minutes over four weeks.
+3. **Review delivery boundaries third.** Shortening every trip by 0.5 km offers the largest estimated saving of 9028.5037 minutes over four weeks. It ranks third because boundary changes could exclude customers.
 
-By 5 January 2027, the regional operations manager should randomly assign store-evenings in Andheri and Koramangala to extra riders or the usual roster. Compare on-time rates before expanding the trial. Investigate Whitefield lunch separately.
+By 5 January 2027, the Regional Operations Manager should randomly assign store-evenings in Andheri and Koramangala to extra riders or the usual roster. Compare the percentage delivered within 10 minutes before expanding the trial. Investigate Whitefield lunch separately.
