@@ -1,6 +1,6 @@
 # D2.3 Verification log
 
-This review compares the Gemini reply in `agent/run_1.md` with the synthetic four-week results and instructions at commit `664740f`. All paths start at the repository root.
+This log compares the guided Gemini reply in `agent/run_1.md` with the synthetic four-week results and instructions at commit `664740f`. All file paths start at the repository root.
 
 ## Checks of the guided reply
 
@@ -22,15 +22,15 @@ This review compares the Gemini reply in `agent/run_1.md` with the synthetic fou
 
 ## Defects and limitations
 
-1. **Baseline, unsupported delay estimate.** The baseline attributes 4–6 minutes to gate and lift queues. The project reports total delivery times and has no separate measure of time spent at gates or lifts. The claim cannot be verified from these results.
-2. **Baseline, unsupported intervention.** The baseline recommends lockers and predicts handover in under 60 seconds. The three scenarios in `outputs/part_c_results.txt` cover radius, evening capacity and picking. None measures locker handover time.
-3. **Guided, Whitefield reasoning.** The reply links “cause unknown” to the absence of a lunch-specific fix. The cell table measures where delays occur. It cannot establish their cause. Whether a proposed fix covers lunch is a separate question.
-4. **Guided, scope of the statistical warning.** Guideline 2 in `agent/grounding_pack.md` limits the selection warning to Test 1. The phrase “statistical test results” is too broad. Selecting the worst cells after seeing the data weakens the evidence from Test 1. This does not establish the same problem for the Thane–Powai control test.
+1. **Baseline — unsupported delay estimate.** The baseline reply blames gate and lift queues for 4–6 minutes of delay. This project only reports total delivery times and does not measure gate or lift waits separately, so the claim cannot be verified.
+2. **Baseline — unsupported locker and handover claim.** The baseline reply suggests lockers and predicts a handover in under 60 seconds. The three scenarios in `outputs/part_c_results.txt` cover radius, evening capacity and picking. None measures locker handover time.
+3. **Guided — faulty Whitefield lunch reasoning.** The guided reply treats the lack of a lunch-specific fix as the reason the cause of Whitefield’s delays is unknown. The cell table shows where delays happen. It cannot tell us why. Whether a fix covers lunch is a separate question.
+4. **Guided — overbroad selection warning.** Guideline 2 in `agent/grounding_pack.md` applies the selection warning only to Test 1. Picking the worst cells after seeing the data weakens the evidence from Test 1. It does not prove the same bias in the Thane–Powai control test.
 
 ## Check against the specification
 
-The reply follows the five sections in `agent/agent_spec.md`, labels the sample as synthetic, gives estimates, explains feasibility and proposes a randomised pilot. The Andheri residual appears in the evening bullet and should be read as a cluster-wide result. The reply contains 249 whitespace-separated tokens with a letter or digit, including heading and list numbers, or 260 when counting standalone symbols too. The under-250 check depends on the counting method. The transcript preserves the original reply.
+The guided reply covers the five sections in `agent/agent_spec.md`, notes the synthetic sample, reports estimates, discusses feasibility and proposes a randomised pilot. The Andheri residual appears under the evening bullet, even though it is a cluster-wide mean. Splitting the reply at spaces and line breaks gives 249 items containing a letter or digit, including heading and list numbers, or 260 if standalone symbols also count. Whether the reply meets the under-250 limit depends on the counting method. The transcript keeps the original reply.
 
 ## Baseline versus guided comparison
 
-The baseline suggested lockers and other operational changes without evidence from the four-week sample. With the specification and grounding pack, Gemini identified the three weakest groups, quoted the measured rates and ranked the fixes by feasibility as well as estimated savings. The guided reply still could not establish why Whitefield lunch orders were late or whether extra riders would improve delivery times without a trial.
+The baseline reply proposed lockers and other changes without support from the four-week sample. With the specification and grounding pack, the guided reply identified the three weakest groups, cited the measured rates and ranked fixes using both feasibility and estimated savings. It still could not explain why Whitefield lunch orders were late or establish whether extra riders would improve delivery times without a trial.
