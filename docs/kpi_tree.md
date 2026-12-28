@@ -10,10 +10,12 @@ All values come from `outputs/part_a_results.txt` using a synthetic four-week de
 
 ## Influencing metrics
 
+The two order shares describe demand mix. The owners below manage rider coverage and picking capacity in response to that mix. Demand Planning uses daily volume to forecast workload. Each team can track delivery performance separately from changes in demand.
+
 | Metric | Formula or column | Value | Owning team | How it moves the North Star |
 | --- | --- | --- | --- | --- |
-| Evening-peak share of orders | `evening_peak_orders / rows_clean = 2757 / 8734` | 0.3157 | Rider Fleet Planning Manager | If evening-peak orders have a lower on-time rate than other orders, a higher evening-peak share can reduce the overall on-time rate, so operations should test better evening rider coverage. |
-| Fruits-and-vegetables share of orders | `fruits_veg_orders / rows_clean = 1891 / 8734` | 0.2165 | Fresh Category Manager | If fruits-and-vegetables orders require extra picking time, a larger share of these orders can reduce the on-time delivery rate, making better picking efficiency an operational lever. |
+| Evening-peak share of orders | `evening_peak_orders / rows_clean = 2757 / 8734` | 0.3157 | Rider Fleet Planning Manager | If evening-peak orders have a lower on-time rate than other orders, a higher evening-peak share can reduce the overall rate. Test extra rider coverage during that band. |
+| Fruits-and-vegetables share of orders | `fruits_veg_orders / rows_clean = 1891 / 8734` | 0.2165 | Fresh Category Manager | If fruits-and-vegetables orders require extra picking time, a larger share can lower the overall on-time rate. Test a faster picking process for this category. |
 | Mean delivery time (minutes) | `mean_delivery_min` | 8.7362 | Dark Store Operations Manager | Lowering average delivery time can help increase the percentage of orders delivered within 10 minutes, though a lower average does not automatically guarantee a higher on-time rate. |
 | Daily order volume | `rows_clean / distinct_order_dates = 8734 / 28` | 311.9286 | Demand Planning Manager | Higher daily order volume increases workload on stores and riders, which can slow deliveries and lower the on-time rate if operational capacity does not rise to match demand. |
 

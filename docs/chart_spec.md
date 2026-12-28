@@ -105,7 +105,7 @@ Which operational scenario provides the largest estimated time savings?
 - **Zero baseline requirement:** A zero baseline is required so bar lengths remain proportional to estimated time savings.
 - **Preventing visual exaggeration:** Truncating the horizontal axis would exaggerate differences between scenarios.
 - **Lie factor relevance:** A lie factor above `1` indicates exaggeration; starting at zero keeps visual ratios aligned with the reported estimates.
-- **Savings vs. operational priority:** Estimated minutes saved is a modelling output and is distinct from operational priority. Priority values are printed as text so the distinction remains clear even without colour. The radius scenario assumes every order travels 0.5 km less.
+- **Savings vs. operational priority:** Estimated minutes saved is a modelling output and is distinct from operational priority. Priority values are printed as text so the distinction remains clear even without colour. The radius scenario assumes a 0.5 km reduction in average delivery distance across all orders.
 
 ### Colour Usage and Accessibility
 - **Hue and saturation/intensity:** The existing colour scheme uses blue for the first proposed pilot and grey for the remaining bars, without relying on intensity gradients to encode magnitude.
@@ -117,7 +117,7 @@ Sources: `outputs/part_c_results.txt` for estimated minutes saved; `docs/part_c_
 
 | Scenario | Estimated minutes saved | Operational priority |
 |---|---:|---:|
-| Reduce radius by 0.5 km | 9028.5037 | 3 |
+| Reduce average delivery distance by 0.5 km | 9028.5037 | 3 |
 | Add evening capacity | 7017.7456 | 1 |
 | Improve fruit and vegetable picking | 2960.5123 | 2 |
 

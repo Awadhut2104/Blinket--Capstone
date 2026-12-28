@@ -36,7 +36,7 @@ This one-tailed Welch's t-test compares orders outside the three bottleneck cell
 
 **Result:** Orders outside the three bottleneck cells average 8.1374 minutes, while bottleneck orders average 12.0907 minutes, a difference of `12.0907 - 8.1374 = 3.9533` minutes. The test produces `t = -52.8482` with `df = 1676.2445`, and `test1_p_one_tail` prints as `0.0000`. A printed p-value of `0.0000` does not mean the actual p-value is zero. It means the p-value is smaller than 0.00005 when rounded to four decimal places. Because this is below 0.05, the decision is to reject H0.
 
-**Type I error:** A Type I error would mean concluding that the three bottleneck cells are slower when the observed difference is actually due to random chance. For the business, operations would spend extra rider capacity on areas that were not truly the problem.
+**Type I error:** A Type I error would mean concluding that the three bottleneck cells are slower when their true mean delivery time is equal to or lower than that of the remaining orders. For the business, operations would spend extra rider capacity on areas that were not truly the problem.
 
 **Why the p-value overstates the evidence:** The three bottleneck cells were selected after examining the data because they already appeared to be the worst performers. Testing a post-selected group against the remaining orders is not a neutral comparison, because selected extremes look unusually large even by chance. As a result, the printed p-value overstates the statistical evidence.
 
@@ -50,10 +50,10 @@ This one-tailed Welch's t-test compares delivery times between Thane and Powai.
 
 **Result:** Thane averages 8.2602 minutes and Powai averages 8.3104 minutes, a difference of `8.3104 - 8.2602 = 0.0502` minutes. The test produces `t = -0.6139` with `test2_p_one_tail = 0.2697`. Because 0.2697 is greater than 0.05, the decision is to fail to reject H0.
 
-Failing to reject H0 does not prove that Thane and Powai have equal delivery performance. It only shows that this four-week sample does not provide enough evidence of a clear difference. A small real difference could still exist but be too small for four weeks of data to detect.
+At the 0.05 level, this four-week sample provides insufficient evidence that Thane’s mean delivery time is shorter than Powai’s. The one-tailed test cannot establish equality or rule out a small advantage for Thane.
 
 **Type II error:** A Type II error would mean failing to detect that Thane genuinely has a lower mean delivery time than Powai. As a result, operations could overlook a real performance gap and leave the issue unaddressed.
 
 ## (f) Where versus why
 
-The cell averages and hypothesis tests identify where delivery delays occur, not why they occur. For example, differences in rider availability during evening shifts could possibly contribute to delays, but descriptive comparisons and hypothesis tests alone cannot establish the underlying cause of late deliveries.
+The cell averages and tests show where delays occur, but differences in rider availability during evening shifts could influence the comparison, so the results alone cannot establish the cause.

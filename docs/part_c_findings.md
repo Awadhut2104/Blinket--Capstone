@@ -10,13 +10,13 @@ The final model (R² = 0.6790 on 8734 orders) sizes the three candidate fixes. T
 
 | Priority | Fix | Estimated minutes saved | What it addresses |
 |---|---|---|---|
-| 1 | Evening-peak capacity (`evening_peak_capacity`) | 7017.7456 | Two of the three bottleneck patterns from Part B: Andheri \| Evening (on-time 8.2627) and Koramangala \| Evening (30.5785). Evening is also the lowest band at 54.2256. |
-| 2 | Fruits-and-vegetables picking (`fruits_veg_picking`) | 2960.5123 | The lowest category, Fruits & Vegetables, at 62.8239 on-time. |
-| 3 | Shorter radius of 0.5 km (`shorter_radius_0_5km`) | 9028.5037 | Delivery distance across all orders. |
+| 1 | Evening-peak capacity (`evening_peak_capacity`) | 7017.7456 | Two of the three bottleneck patterns from Part B: Andheri \| Evening (on-time 8.2627%) and Koramangala \| Evening (30.5785%). Evening is also the lowest band at 54.2256%. |
+| 2 | Fruits-and-vegetables picking (`fruits_veg_picking`) | 2960.5123 | The lowest category, Fruits & Vegetables, at 62.8239% on time. |
+| 3 | Reduce average delivery distance by 0.5 km (`shorter_radius_0_5km`) | 9028.5037 | Delivery distance across all orders. |
 
-**Why the order differs from the minutes ranking.** The shorter radius has the largest estimate, but it assumes that the average distance can be cut by 0.5 km for every one of the 8734 orders, which would probably mean changing store locations or delivery zones. That is slower and harder to do than adding evening riders or fixing a picking process. The two process fixes together save 7017.7456 + 2960.5123 = 9978.2579 minutes, which is more than the radius fix (9978.2579 - 9028.5037 = 949.7542 minutes more), and they can start sooner. The estimates are added on the assumption that the model's effects add up for each order.
+**Why the order differs from the minutes ranking.** The shorter radius has the largest estimate, but it assumes that average delivery distance falls by 0.5 km across 8734 orders. Individual trips can change by different amounts. Achieving this reduction may require new store locations or delivery zones. That is slower and harder to do than adding evening riders or fixing a picking process. The two process fixes together could save an estimated 7017.7456 + 2960.5123 = 9978.2579 minutes, which is more than the radius fix (9978.2579 - 9028.5037 = 949.7542 minutes more), and they can start sooner. The estimates are added on the assumption that the model's effects add up for each order.
 
-**What none of the three fixes covers.** Whitefield \| Lunch (on-time 51.4986) is the third bottleneck, and it is a lunch-hour pattern, not an evening one. The evening fix does not address it, and the model has no variable for it. It needs its own follow-up (cause unknown).
+**What none of the three fixes covers.** Whitefield \| Lunch (on-time 51.4986%) is the third bottleneck, and it is a lunch-hour pattern, not an evening one. The evening fix does not address it, and the model has no variable for it. It needs its own follow-up (cause unknown).
 
 ## (b) Full model versus final model
 
@@ -32,7 +32,7 @@ The unexplained share of variation in delivery time is 1 − 0.6790 = 0.3210. Us
 
 ## (d) How to test the first fix as a randomised A/B experiment
 
-- **What is randomised:** the evening shifts of dark stores. Each store-evening (19:00 to 22:00) is randomly assigned either to receive extra rider capacity or to run as normal.
+- **What is randomised:** the evening shifts of dark stores. Each store-evening (19:00 up to, but excluding, 23:00, covering hours 19–22) is randomly assigned either to receive extra rider capacity or to run as normal.
 - **Control group:** store-evenings with the current rider roster. **Test group:** store-evenings with extra rider capacity added.
 - **Metric:** the on-time rate (`on_time_pct`, orders delivered in 10 minutes or less). The mean delivery time and `on_time_pct_strict` are tracked as guardrails.
 - **H0:** the on-time rate of the test group is less than or equal to that of the control group. **H1:** the on-time rate of the test group is higher than that of the control group.

@@ -16,6 +16,6 @@ Selecting the weakest segments before testing them on the same sample also makes
 
 1. **Test additional evening rider capacity first.** Model-based estimates suggest removing the evening delay could save 7017.7456 minutes over four weeks. However, extra riders may provide limited improvement if picking queues cause most evening delays.
 2. **Improve fruit and vegetable picking second.** Only 62.8239% of these orders arrived within 10 minutes. Estimated savings are 2960.5123 minutes over four weeks.
-3. **Review delivery boundaries third.** Shortening every trip by 0.5 km offers the largest estimated saving of 9028.5037 minutes over four weeks. It ranks third because boundary changes could exclude customers.
+3. **Review delivery boundaries third.** Reducing average delivery distance by 0.5 km offers the largest estimated saving of 9028.5037 minutes over four weeks. It ranks third because boundary changes could exclude customers.
 
 By 5 January 2027, the Regional Operations Manager should randomly assign store-evenings in Andheri and Koramangala to extra riders or the usual roster. Compare the percentage delivered within 10 minutes before expanding the trial. Investigate Whitefield lunch separately.
