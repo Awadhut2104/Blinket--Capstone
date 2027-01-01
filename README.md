@@ -53,13 +53,13 @@ These three groups contain **1,323 orders**.
 
 ### Sources
 
-- [`outputs/part_a_results.txt`](outputs/part_a_results.txt)
-- [`outputs/part_b_results.txt`](outputs/part_b_results.txt)
-- [`outputs/part_b_cell_table.csv`](outputs/part_b_cell_table.csv)
-- [`outputs/part_b_band_table.csv`](outputs/part_b_band_table.csv)
-- [`outputs/part_b_category_table.csv`](outputs/part_b_category_table.csv)
-- [`outputs/part_b_cluster_table.csv`](outputs/part_b_cluster_table.csv)
-- Store mapping in [`generate_data.py`](generate_data.py)
+- `outputs/part_a_results.txt`
+- `outputs/part_b_results.txt`
+- `outputs/part_b_cell_table.csv`
+- `outputs/part_b_band_table.csv`
+- `outputs/part_b_category_table.csv`
+- `outputs/part_b_cluster_table.csv`
+- Store mapping in `generate_data.py`
 
 ### Statistical Limitations
 
@@ -83,7 +83,7 @@ The following interventions are recommended in order of operational priority, co
 
 ### 3.1 Regression Scenario Assumptions
 
-The estimates in [`outputs/part_c_results.txt`](outputs/part_c_results.txt) represent separate regression scenarios over four weeks.
+The estimates in `outputs/part_c_results.txt` represent separate regression scenarios over four weeks.
 
 | Intervention | Scenario Assumption | Orders Considered |
 |---|---|---:|
@@ -109,7 +109,7 @@ Reducing average delivery distance offers the largest estimated saving. However,
 
 Additional evening rider capacity and improvements to the picking process can be tested sooner and directly address identified operational problems.
 
-The complete decision rationale is available in [`docs/part_c_findings.md`](docs/part_c_findings.md).
+The complete decision rationale is available in `docs/part_c_findings.md`.
 
 ### 3.3 Regression Model
 
@@ -134,9 +134,9 @@ The model estimates statistical associations. Actual operational improvements re
 
 Additional model results are available in:
 
-- [`outputs/part_c_results.txt`](outputs/part_c_results.txt)
-- [`outputs/part_c_regression.csv`](outputs/part_c_regression.csv)
-- [`outputs/part_c_residual_by_cluster.csv`](outputs/part_c_residual_by_cluster.csv)
+- `outputs/part_c_results.txt`
+- `outputs/part_c_regression.csv`
+- `outputs/part_c_residual_by_cluster.csv`
 
 ### 3.4 Unexplained Delivery Delays
 
@@ -172,7 +172,7 @@ Whitefield Lunch should be investigated separately.
 
 ### 4.1 Prerequisites
 
-Use Python 3.12 with the package versions specified in [`requirements.txt`](requirements.txt).
+Use Python 3.12 with the package versions specified in `requirements.txt`.
 
 Run all commands from the repository root, where `helpers.py` and `generate_data.py` are located.
 
@@ -246,7 +246,7 @@ python code/part_c.py
 | NumPy | 2.3.5 |
 | SciPy | 1.17.0 |
 
-The required Python package versions are specified in [`requirements.txt`](requirements.txt).
+The required Python package versions are specified in `requirements.txt`.
 
 A clean run with the versions above regenerated all ten output files. Their contents matched the text and tables displayed on GitHub. To check your own run from a clean checkout, run `git diff -- outputs/` and confirm that all ten files are present.
 
@@ -254,7 +254,7 @@ A clean run with the versions above regenerated all ten output files. Their cont
 
 ## 6. Raw Data Fingerprint
 
-Compare the following three lines printed by Part A with [`outputs/fingerprint.txt`](outputs/fingerprint.txt) before interpreting the results.
+Compare the following three lines printed by Part A with `outputs/fingerprint.txt` before interpreting the results.
 
 ```text
 orders_raw.csv rows = 9060
@@ -338,7 +338,7 @@ The following fields and indicators were created to maintain consistent definiti
 
 The cleaned dataset contains 28 distinct order dates, 6 clusters and 5 product categories.
 
-Detailed cleaning results are available in [`outputs/part_a_results.txt`](outputs/part_a_results.txt).
+Detailed cleaning results are available in `outputs/part_a_results.txt`.
 
 ---
 
@@ -382,64 +382,64 @@ This comparison demonstrates how the choice of SLA definition affects reported d
 
 | File | Description |
 |---|---|
-| [`README.md`](README.md) | Project overview, findings and reproduction instructions |
-| [`generate_data.py`](generate_data.py) | Synthetic dataset generator |
-| [`helpers.py`](helpers.py) | Shared utility functions |
-| [`requirements.txt`](requirements.txt) | Required Python packages and versions |
+| `README.md` | Project overview, findings and reproduction instructions |
+| `generate_data.py` | Synthetic dataset generator |
+| `helpers.py` | Shared utility functions |
+| `requirements.txt` | Required Python packages and versions |
 
 ### 9.2 Analysis Scripts
 
 | File | Description |
 |---|---|
-| [`code/part_a.py`](code/part_a.py) | Data fingerprinting, cleaning and validation |
-| [`code/part_b.py`](code/part_b.py) | Descriptive analysis, bottleneck identification and hypothesis testing |
-| [`code/part_c.py`](code/part_c.py) | Regression modelling, intervention estimates and residual analysis |
+| `code/part_a.py` | Data fingerprinting, cleaning and validation |
+| `code/part_b.py` | Descriptive analysis, bottleneck identification and hypothesis testing |
+| `code/part_c.py` | Regression modelling, intervention estimates and residual analysis |
 
 ### 9.3 Part A — Definitions and Cleaning
 
 | File | Description |
 |---|---|
-| [`docs/kpi_tree.md`](docs/kpi_tree.md) | KPI tree and performance definitions |
-| [`docs/data_dictionary.md`](docs/data_dictionary.md) | Data dictionary |
-| [`outputs/fingerprint.txt`](outputs/fingerprint.txt) | Raw data fingerprint |
-| [`outputs/part_a_results.txt`](outputs/part_a_results.txt) | Data cleaning and validation results |
+| `docs/kpi_tree.md` | KPI tree and performance definitions |
+| `docs/data_dictionary.md` | Data dictionary |
+| `outputs/fingerprint.txt` | Raw data fingerprint |
+| `outputs/part_a_results.txt` | Data cleaning and validation results |
 
 ### 9.4 Part B — Bottlenecks and Hypothesis Testing
 
 | File | Description |
 |---|---|
-| [`docs/part_b_findings.md`](docs/part_b_findings.md) | Statistical findings and interpretation |
-| [`outputs/part_b_results.txt`](outputs/part_b_results.txt) | Bottleneck and hypothesis testing results |
-| [`outputs/part_b_cell_table.csv`](outputs/part_b_cell_table.csv) | Cluster and time-band analysis |
-| [`outputs/part_b_band_table.csv`](outputs/part_b_band_table.csv) | Time-band analysis |
-| [`outputs/part_b_category_table.csv`](outputs/part_b_category_table.csv) | Category analysis |
-| [`outputs/part_b_cluster_table.csv`](outputs/part_b_cluster_table.csv) | Cluster analysis |
+| `docs/part_b_findings.md` | Statistical findings and interpretation |
+| `outputs/part_b_results.txt` | Bottleneck and hypothesis testing results |
+| `outputs/part_b_cell_table.csv` | Cluster and time-band analysis |
+| `outputs/part_b_band_table.csv` | Time-band analysis |
+| `outputs/part_b_category_table.csv` | Category analysis |
+| `outputs/part_b_cluster_table.csv` | Cluster analysis |
 
 ### 9.5 Part C — Regression and Experiment Design
 
 | File | Description |
 |---|---|
-| [`docs/part_c_findings.md`](docs/part_c_findings.md) | Regression findings, operational recommendations and experiment design |
-| [`outputs/part_c_results.txt`](outputs/part_c_results.txt) | Regression results and intervention estimates |
-| [`outputs/part_c_regression.csv`](outputs/part_c_regression.csv) | Regression model coefficients |
-| [`outputs/part_c_residual_by_cluster.csv`](outputs/part_c_residual_by_cluster.csv) | Residual analysis by cluster |
+| `docs/part_c_findings.md` | Regression findings, operational recommendations and experiment design |
+| `outputs/part_c_results.txt` | Regression results and intervention estimates |
+| `outputs/part_c_regression.csv` | Regression model coefficients |
+| `outputs/part_c_residual_by_cluster.csv` | Residual analysis by cluster |
 
 ### 9.6 Part D — Assistant and Verification
 
 | File | Description |
 |---|---|
-| [`agent/agent_spec.md`](agent/agent_spec.md) | AI assistant specification |
-| [`agent/grounding_pack.md`](agent/grounding_pack.md) | Grounding facts and response guidelines |
-| [`agent/baseline_run.md`](agent/baseline_run.md) | Baseline AI experiment |
-| [`agent/run_1.md`](agent/run_1.md) | Guided AI experiment |
-| [`agent/verification_log.md`](agent/verification_log.md) | Claim verification and evaluation |
+| `agent/agent_spec.md` | AI assistant specification |
+| `agent/grounding_pack.md` | Grounding facts and response guidelines |
+| `agent/baseline_run.md` | Baseline AI experiment |
+| `agent/run_1.md` | Guided AI experiment |
+| `agent/verification_log.md` | Claim verification and evaluation |
 
 ### 9.7 Part D — Chart Specification and Executive Decision
 
 | File | Description |
 |---|---|
-| [`docs/chart_spec.md`](docs/chart_spec.md) | Chart specification |
-| [`docs/executive_memo.md`](docs/executive_memo.md) | Executive decision memo |
+| `docs/chart_spec.md` | Chart specification |
+| `docs/executive_memo.md` | Executive decision memo |
 
 ---
 
@@ -451,17 +451,17 @@ Two experiments were conducted using the same business question.
 
 | Experiment | Input | Recorded Output |
 |---|---|---|
-| Baseline run | Business question alone | [`agent/baseline_run.md`](agent/baseline_run.md) |
-| Guided run | Agent specification, grounding pack and business question | [`agent/run_1.md`](agent/run_1.md) |
+| Baseline run | Business question alone | `agent/baseline_run.md` |
+| Guided run | Agent specification, grounding pack and business question | `agent/run_1.md` |
 
 The guided experiment used the following supporting files:
 
-- [`agent/agent_spec.md`](agent/agent_spec.md)
-- [`agent/grounding_pack.md`](agent/grounding_pack.md)
+- `agent/agent_spec.md`
+- `agent/grounding_pack.md`
 
 The generated response was reviewed against the available project evidence to identify supported claims, unsupported claims and response defects.
 
-The verification results are documented in [`agent/verification_log.md`](agent/verification_log.md).
+The verification results are documented in `agent/verification_log.md`.
 
 ---
 
@@ -471,9 +471,9 @@ The verification results are documented in [`agent/verification_log.md`](agent/v
 
 ChatGPT and Google Gemini assisted with Python coding, debugging and implementation across the following files:
 
-- [`code/part_a.py`](code/part_a.py)
-- [`code/part_b.py`](code/part_b.py)
-- [`code/part_c.py`](code/part_c.py)
+- `code/part_a.py`
+- `code/part_b.py`
+- `code/part_c.py`
 
 The supplied `generate_data.py` and `helpers.py` remain unchanged.
 
@@ -486,7 +486,7 @@ Both the baseline and guided experiments were conducted using the free version o
 | Baseline experiment | Google Gemini (Free) | Business question alone |
 | Guided experiment | Google Gemini (Free) | Agent specification and grounding pack followed by the same business question |
 
-The original experiment records are available in the `agent/` directory. The [verification log](agent/verification_log.md) records 12 supported claims and one unsupported claim. It also explains the guided response count of 249 words containing letters or digits, or 260 whitespace-separated tokens including standalone symbols.
+The original experiment records are available in the `agent/` directory. The verification log (`agent/verification_log.md`) records 12 supported claims and one unsupported claim. It also explains the guided response count of 249 words containing letters or digits, or 260 whitespace-separated tokens including standalone symbols.
 
 ### 11.3 Additional Assistance
 
