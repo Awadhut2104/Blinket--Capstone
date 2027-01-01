@@ -2,6 +2,12 @@
 
 This log compares the guided Gemini reply in `agent/run_1.md` with the synthetic four-week results and instructions at commit `664740f`. All file paths start at the repository root.
 
+## Which version was tested?
+
+Message 1 in `agent/run_1.md` matches `agent/agent_spec.md` and `agent/grounding_pack.md` at commit `664740f`. To reproduce the original prompt, use that recorded message followed by Message 2. The evaluation below applies to that run.
+
+The current pack differs from the recorded pack only in Fact 12 and Guideline 1. Both now describe a 0.5 km decrease in **average** delivery distance. The estimate of 9028.5037 minutes and the priority order are unchanged.
+
 ## Checks of the guided reply
 
 | Claim | Source file and value checked | Verdict |
@@ -41,7 +47,7 @@ The specification (`agent/agent_spec.md`) requires fewer than 250 words. I count
 | Whitespace-separated items containing a letter or digit | 249 | 208 |
 | All whitespace-separated items | 260 | 211 |
 
-The 11 extra items are three bullet markers, three dashes, three vertical bars and two comparison operators. The original meets the first count and exceeds the second. The specification does not prescribe a counting method.
+The 11 extra items are three bullet markers, three dashes, three vertical bars and two comparison operators. The specification did not define a counting method. For this review, a word must contain at least one letter or digit. The original reply therefore passes the word target at 249 words. Counting standalone symbols as well gives 260 items, above the target. This counting convention was chosen during verification, after the run.
 
 ### Edited briefing for the operations director
 
