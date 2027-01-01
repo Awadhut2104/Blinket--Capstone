@@ -1,30 +1,87 @@
-# Blinkit delivery SLA diagnostic
+# Blinkit Delivery SLA Diagnostic
 
-**Decision for Mumbai and Bengaluru — test evening rider capacity first.** Across 8734 clean orders, 77.9025% arrived within 10 minutes. That average hides two evening bottlenecks and a separate lunchtime problem. The four weeks of orders are synthetic. These findings describe the capstone scenario only.
+## 1. Project Overview
 
-| City | Cluster | Time band | Orders | Delivered within 10 minutes |
+This project analyses Blinkit's 10-minute delivery performance across Mumbai and Bengaluru using a synthetic four-week dataset.
+
+The main business question is:
+
+> Where is Blinkit's 10-minute promise breaking in Mumbai and Bengaluru, and which three fixes should operations make first?
+
+The analysis covers:
+
+- Data cleaning
+- Descriptive statistics
+- Hypothesis testing
+- Regression modelling
+- Operational recommendations
+- An AI-assisted insight assistant
+
+**Disclaimer:** All data is synthetic and does not represent Blinkit's actual operational performance.
+
+---
+
+## 2. Key Findings
+
+Across **8,734 clean orders**, **77.9025%** were delivered within 10 minutes.
+
+Three cluster and time-band combinations showed particularly poor performance.
+
+| City | Cluster | Time Band | Orders | On-Time Rate |
 |---|---|---|---:|---:|
 | Mumbai | Andheri | Evening | 472 | 8.2627% |
 | Bengaluru | Koramangala | Evening | 484 | 30.5785% |
 | Bengaluru | Whitefield | Lunch | 367 | 51.4986% |
 
-Sources are `outputs/part_a_results.txt`, `outputs/part_b_cell_table.csv` and the store mapping in `generate_data.py`. The three groups contain 1323 orders according to `outputs/part_b_results.txt`. Selecting the weakest groups before testing them exaggerates the evidence for a difference.
+These three groups contain **1,323 orders**.
 
-## What to test first
+### Sources
 
-| Priority | Intervention | Estimated minutes saved over four weeks | Decision rationale |
-|---:|---|---:|---|
-| 1 | Trial additional evening riders | 7017.7456 | Randomly assign store-evenings in Andheri and Koramangala to extra riders or the usual roster and compare on-time rates. |
-| 2 | Improve fruit and vegetable picking | 2960.5123 | This category has the lowest on-time rate at 62.8239%. Measure picking time to test the explanation. |
-| 3 | Assess a 0.5 km reduction in average delivery distance | 9028.5037 | The largest estimate depends on a network-wide distance reduction. Check how many customers would lose coverage. |
+- [`outputs/part_a_results.txt`](outputs/part_a_results.txt)
+- [`outputs/part_b_results.txt`](outputs/part_b_results.txt)
+- [`outputs/part_b_cell_table.csv`](outputs/part_b_cell_table.csv)
+- Store mapping in [`generate_data.py`](generate_data.py)
 
-The estimates in `outputs/part_c_results.txt` describe separate model scenarios. The priority order in `docs/part_c_findings.md` also considers feasibility. Regression cannot prove how much delay extra riders would prevent. Investigate Whitefield lunch separately, cause unknown.
+> **Statistical limitation:** Selecting the weakest groups before testing them on the same dataset overstates the statistical evidence.
 
-## Reproduce the analysis
+---
 
-Use Python 3.12 with the pinned versions in `requirements.txt`. Run the following commands in order from the repository root, where `helpers.py` is located. On Windows, use `python` in place of `python3` if that is the name of your Python 3 interpreter.
+## 3. Recommended Operational Priorities
 
-```sh
+| Priority | Intervention | Estimated Minutes Saved Over Four Weeks | Decision Rationale |
+|:---:|---|---:|---|
+| 1 | Additional evening rider capacity | 7017.7456 | Targets the two weakest evening bottlenecks. |
+| 2 | Improve fruit and vegetable picking | 2960.5123 | Addresses the lowest-performing category, with an on-time rate of 62.8239%. |
+| 3 | Reduce average delivery distance by 0.5 km | 9028.5037 | Offers the largest estimated savings but requires a feasibility review. |
+
+The estimates in [`outputs/part_c_results.txt`](outputs/part_c_results.txt) represent separate regression scenarios.
+
+Operational priorities also consider implementation difficulty, as explained in [`docs/part_c_findings.md`](docs/part_c_findings.md).
+
+### Regression Model
+
+The final regression model has an **R-squared of 0.6790**.
+
+Its findings establish statistical associations. Actual improvements require experimental validation.
+
+### Recommended Next Step
+
+The recommended next step is a randomised A/B experiment comparing additional evening riders with the usual roster in:
+
+- Andheri
+- Koramangala
+
+> **Whitefield Lunch requires a separate investigation. Its cause remains unknown.**
+
+---
+
+## 4. Reproduce the Analysis
+
+Use Python 3.12 with the package versions specified in [`requirements.txt`](requirements.txt).
+
+Run the following commands in order from the repository root, where `helpers.py` is located.
+
+```bash
 python3 -m pip install -r requirements.txt
 python3 generate_data.py
 python3 code/part_a.py
@@ -32,13 +89,35 @@ python3 code/part_b.py
 python3 code/part_c.py
 ```
 
-The generator writes `data/orders_raw.csv` locally. Keep the generated `data/` directory out of Git. Part A writes the fingerprint and cleaning results. Parts B and C each import `clean_orders()` from Part A and rebuild the same sample. The scripts recreate the text and CSV files in `outputs/`. Written findings and chat transcripts stay separate.
+On Windows, use `python` instead of `python3` if that is the name of your Python 3 interpreter.
 
-The reproduction check used Python 3.12.16, pandas 2.2.3, NumPy 2.3.5 and SciPy 1.17.0. Starting without generated data or outputs, the run reproduced all ten committed output files byte for byte.
+### Reproduction Notes
 
-### Raw data fingerprint
+- The generator creates `data/orders_raw.csv` locally.
+- Keep the generated `data/` directory out of Git.
+- Part A generates the fingerprint and cleaning results.
+- Parts B and C import `clean_orders()` from Part A and rebuild the same cleaned dataset.
+- The scripts recreate the text and CSV files in `outputs/`.
+- Written findings and chat transcripts are maintained separately.
 
-Compare the three lines printed by Part A with `outputs/fingerprint.txt` before interpreting the results.
+---
+
+## 5. Tested Environment
+
+| Component | Version |
+|---|---|
+| Python | 3.12.16 |
+| pandas | 2.2.3 |
+| NumPy | 2.3.5 |
+| SciPy | 1.17.0 |
+
+The reproduction check started without generated data or outputs and reproduced all ten committed output files byte for byte.
+
+---
+
+## 6. Raw Data Fingerprint
+
+Compare the following three lines printed by Part A with [`outputs/fingerprint.txt`](outputs/fingerprint.txt) before interpreting the results.
 
 ```text
 orders_raw.csv rows = 9060
@@ -46,29 +125,163 @@ sum of items = 37016
 sum of store_id = 59229
 ```
 
-### Why the cleaning rules run in this order
+---
 
-1. **Exact duplicates.** Counting and removing 60 repeated rows from 9060 raw rows while keeping the first occurrence preserves order and stops duplicate demand from affecting metrics.
-2. **Defect counts.** Counting missing times, impossible values and distinct raw spellings on the 9000 remaining rows before any correction keeps an audit trail without double-counting defects.
-3. **Text standardisation.** Trimming spaces, mapping cluster aliases and standardising category case and conjunctions keeps equivalent labels together across 6 clusters and 5 categories.
-4. **Impossible values.** To limit the effect of typing errors, the script calculated both valid-column medians on the deduplicated rows before either replacement, then replaced 23 delivery times above 90 minutes with 9.0000 minutes and 42 distances above 10 km with 1.8000 km.
-5. **Missing delivery times.** Excluding 266 blanks leaves 8734 observed outcomes and avoids inventing delivery times that could bias the on-time rate.
-6. **Derived fields.** A shared date, hour, time band, pair of SLA indicators and category and evening flags keep definitions consistent across group comparisons and regression.
+## 7. Data Cleaning Rules
 
-Morning covers hours 06–10, lunch 11–14, afternoon 15–18 and evening 19–22, including both endpoints. The primary rule counts deliveries at exactly 10 minutes as on time (`<= 10` minutes). The strict rule excludes them (`< 10` minutes), lowering the rate to 65.0905%. The gap is 77.9025 − 65.0905 = 12.8120 percentage points.
+### 7.1 Exact Duplicates
 
-## Where to find the evidence
+Removing 60 duplicate rows from 9,060 raw rows while keeping the first occurrence prevents repeated orders from affecting the results.
 
-| Part | Files |
+### 7.2 Defect Identification
+
+Counting missing values, impossible values and inconsistent spellings across the remaining 9,000 rows before correction provides a reliable record of data-quality issues.
+
+### 7.3 Text Standardisation
+
+Removing extra spaces, correcting cluster aliases and standardising category names ensures consistent grouping across 6 clusters and 5 categories.
+
+### 7.4 Impossible Values
+
+Both valid-column medians were calculated on the deduplicated dataset before either replacement.
+
+| Data Quality Issue | Affected Rows | Replacement Value |
+|---|---:|---:|
+| Delivery times above 90 minutes | 23 | 9.0000 minutes |
+| Distances above 10 km | 42 | 1.8000 km |
+
+These replacements limit the influence of typing errors.
+
+### 7.5 Missing Delivery Times
+
+Removing 266 rows with blank delivery times leaves 8,734 observed outcomes and avoids introducing artificial delivery times that could bias the results.
+
+### 7.6 Derived Fields
+
+Creating consistent date, hour, time-band, SLA, category and evening-peak indicators ensures that all subsequent analyses follow the same definitions.
+
+### Data Cleaning Summary
+
+| Description | Row Count |
+|---|---:|
+| Raw orders | 9,060 |
+| Exact duplicates removed | 60 |
+| Orders after deduplication | 9,000 |
+| Missing delivery times removed | 266 |
+| **Final clean orders** | **8,734** |
+
+---
+
+## 8. Delivery Time Definitions
+
+### 8.1 Time Bands
+
+| Time Band | Hours |
 |---|---|
-| A · Definitions and cleaning | `docs/kpi_tree.md`, `docs/data_dictionary.md`, `outputs/fingerprint.txt`, `outputs/part_a_results.txt` |
-| B · Bottlenecks and one-tailed Welch tests | `docs/part_b_findings.md`, `outputs/part_b_results.txt`, `outputs/part_b_cell_table.csv`, `outputs/part_b_band_table.csv`, `outputs/part_b_category_table.csv`, `outputs/part_b_cluster_table.csv` |
-| C · Regression and pilot design | `docs/part_c_findings.md`, `outputs/part_c_results.txt`, `outputs/part_c_regression.csv`, `outputs/part_c_residual_by_cluster.csv` |
-| D · Assistant and verification | `agent/agent_spec.md`, `agent/grounding_pack.md`, `agent/baseline_run.md`, `agent/run_1.md`, `agent/verification_log.md` |
-| D · Operations decision | `docs/chart_spec.md`, `docs/executive_memo.md` |
+| Morning | 06–10 |
+| Lunch | 11–14 |
+| Afternoon | 15–18 |
+| Evening | 19–22 |
 
-## AI assistance disclosure
+All hour ranges include both endpoints.
 
-- **Analysis code.** ChatGPT and Google Gemini assisted with Python coding for Parts A–C. Scripts cover cleaning and metrics in `code/part_a.py`, group comparisons and tests in `code/part_b.py`, and modelling and scenario estimates in `code/part_c.py`. ChatGPT Plus also helped align analysis code with requested pandas conventions, format the Part A and B tables and pin tested package versions. The supplied `generate_data.py` and `helpers.py` were preserved unchanged.
-- **Recorded chat runs.** Both the baseline and guided conversations used the free tier of Google Gemini. The baseline used the question alone. The guided conversation supplied `agent/agent_spec.md` and `agent/grounding_pack.md` before repeating the question.
-- **Additional assistance.** ChatGPT Plus helped revise `agent/agent_spec.md` and `agent/grounding_pack.md`, assemble transcripts, check claims against outputs, draft `agent/verification_log.md`, `docs/chart_spec.md`, `docs/executive_memo.md` and this `README.md`, rerun the analysis and commit files to GitHub. It also helped review and correct `docs/kpi_tree.md`, `docs/data_dictionary.md`, `docs/part_b_findings.md` and `docs/part_c_findings.md`. Free Gemini helped simplify and revise several project documents, including this `README.md`. The paid assistance extended beyond the two recorded free Gemini conversations.
+### 8.2 SLA Definitions
+
+The standard SLA counts deliveries completed in exactly 10 minutes as on time.
+
+| SLA Definition | On-Time Rate |
+|---|---:|
+| Standard rule (`delivery_min <= 10`) | 77.9025% |
+| Strict rule (`delivery_min < 10`) | 65.0905% |
+
+### 8.3 Difference Between SLA Definitions
+
+```text
+77.9025 - 65.0905 = 12.8120 percentage points
+```
+
+This difference comes from orders delivered in exactly 10 minutes.
+
+---
+
+## 9. Where to Find the Evidence
+
+### Part A — Definitions and Cleaning
+
+| File | Description |
+|---|---|
+| [`docs/kpi_tree.md`](docs/kpi_tree.md) | KPI tree |
+| [`docs/data_dictionary.md`](docs/data_dictionary.md) | Data dictionary |
+| [`outputs/fingerprint.txt`](outputs/fingerprint.txt) | Raw data fingerprint |
+| [`outputs/part_a_results.txt`](outputs/part_a_results.txt) | Data cleaning results |
+
+### Part B — Bottlenecks and Hypothesis Testing
+
+| File | Description |
+|---|---|
+| [`docs/part_b_findings.md`](docs/part_b_findings.md) | Statistical findings |
+| [`outputs/part_b_results.txt`](outputs/part_b_results.txt) | Hypothesis testing and analysis results |
+| [`outputs/part_b_cell_table.csv`](outputs/part_b_cell_table.csv) | Cluster and time-band analysis |
+| [`outputs/part_b_band_table.csv`](outputs/part_b_band_table.csv) | Time-band analysis |
+| [`outputs/part_b_category_table.csv`](outputs/part_b_category_table.csv) | Category analysis |
+| [`outputs/part_b_cluster_table.csv`](outputs/part_b_cluster_table.csv) | Cluster analysis |
+
+### Part C — Regression and Experiment Design
+
+| File | Description |
+|---|---|
+| [`docs/part_c_findings.md`](docs/part_c_findings.md) | Regression findings and experiment design |
+| [`outputs/part_c_results.txt`](outputs/part_c_results.txt) | Regression results and intervention estimates |
+| [`outputs/part_c_regression.csv`](outputs/part_c_regression.csv) | Regression model coefficients |
+| [`outputs/part_c_residual_by_cluster.csv`](outputs/part_c_residual_by_cluster.csv) | Residual analysis by cluster |
+
+### Part D — Assistant and Verification
+
+| File | Description |
+|---|---|
+| [`agent/agent_spec.md`](agent/agent_spec.md) | AI assistant specification |
+| [`agent/grounding_pack.md`](agent/grounding_pack.md) | Grounding facts and guidelines |
+| [`agent/baseline_run.md`](agent/baseline_run.md) | Baseline AI experiment |
+| [`agent/run_1.md`](agent/run_1.md) | Guided AI experiment |
+| [`agent/verification_log.md`](agent/verification_log.md) | Claim verification and evaluation |
+
+### Part D — Chart Specification and Executive Decision
+
+| File | Description |
+|---|---|
+| [`docs/chart_spec.md`](docs/chart_spec.md) | Chart specification |
+| [`docs/executive_memo.md`](docs/executive_memo.md) | Executive decision memo |
+
+---
+
+## 10. AI Assistance Disclosure
+
+### Analysis Code
+
+Free versions of ChatGPT and Google Gemini assisted with Python coding, debugging and implementation across the following files:
+
+- [`code/part_a.py`](code/part_a.py)
+- [`code/part_b.py`](code/part_b.py)
+- [`code/part_c.py`](code/part_c.py)
+
+The supplied `generate_data.py` and `helpers.py` remain unchanged.
+
+### Recorded AI Experiments
+
+Both the baseline and guided experiments were conducted using free Google Gemini.
+
+- **Baseline experiment:** Used the business question alone.
+- **Guided experiment:** Used the agent specification and grounding pack before asking the same question.
+
+### Additional Assistance
+
+Free AI tools (ChatGPT and Google Gemini) assisted with drafting, editing, simplifying and reviewing written deliverables across Parts A–D, including:
+
+- Agent specification
+- Grounding pack
+- Verification log
+- Chart specification
+- Executive memo
+- README
+- Reproducibility checks
+- GitHub commits
