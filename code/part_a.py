@@ -77,7 +77,7 @@ def clean_orders():
     df.loc[df["distance_km"] > 10, "distance_km"] = r["median_valid_distance"]
 
     # Rule 5: drop rows with a blank delivery time
-    df = df.dropna()
+    df = df.dropna(subset=["delivery_min"])
     r["rows_clean"] = len(df)
 
     # Rule 6: add helper columns
