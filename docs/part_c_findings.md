@@ -16,7 +16,7 @@ The final model (R² = 0.6790 on 8734 orders) sizes the three candidate fixes. T
 
 **Why the order differs from the minutes ranking.** The shorter radius has the largest estimate, but it assumes that average delivery distance falls by 0.5 km across 8734 orders. Individual trips can change by different amounts. Achieving this reduction may require new store locations or delivery zones. That is slower and harder to do than adding evening riders or fixing a picking process. The two process fixes together could save an estimated 7017.7456 + 2960.5123 = 9978.2579 minutes, which is more than the radius fix (9978.2579 - 9028.5037 = 949.7542 minutes more), and they can start sooner. The estimates are added on the assumption that the model's effects add up for each order.
 
-**What none of the three fixes covers.** Whitefield \| Lunch (on-time 51.4986%) is the third bottleneck, and it is a lunch-hour pattern, not an evening one. The evening fix does not address it, and the model has no variable for it. It needs its own follow-up (cause unknown).
+**Whitefield at lunch.** Only 51.4986% of orders met the SLA in this third-ranked bottleneck. The generator adds a queue delay to simulate this pattern. The observed order data cannot establish an operational cause. The model has no Whitefield lunch indicator, and the evening rider trial does not cover lunch. Investigate this segment separately.
 
 ## (b) Full model versus final model
 
