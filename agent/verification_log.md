@@ -32,13 +32,9 @@ This log compares the guided Gemini reply in `agent/run_1.md` with the synthetic
 
 The guided reply covers the five sections in `agent/agent_spec.md`, notes the synthetic sample, reports estimates, discusses feasibility and proposes a randomised pilot. The Andheri residual appears under the evening bullet, even though it is a cluster-wide mean.
 
-## Baseline versus guided comparison
-
-The baseline reply proposed lockers and other changes without support from the four-week sample. With the specification and grounding pack, the guided reply identified the three weakest groups, cited the measured rates and ranked fixes using both feasibility and estimated savings. It still could not explain why Whitefield lunch orders were late or establish whether extra riders would improve delivery times without a trial.
-
 ## Word count and edited briefing
 
-The [specification](agent_spec.md) requires fewer than 250 words. I counted only the text inside the final response block under “Gemini reply to message 2” in [the original transcript](run_1.md), including section headings and numbered lists.
+The specification (`agent/agent_spec.md`) requires fewer than 250 words. I counted only the text inside the final response block under “Gemini reply to message 2” in the original transcript (`agent/run_1.md`), including section headings and numbered lists.
 
 | Counting method | Original Gemini reply | Edited briefing below |
 |---|---:|---:|
@@ -76,3 +72,7 @@ Selecting the weakest groups before testing them on the same data overstates the
 **5. Next step**
 
 Randomly assign store-evenings in Andheri and Koramangala to extra riders or the usual roster. Set the hypotheses and one-sided significance level of 0.05 in advance. Compare the share delivered within 10 minutes before expanding the trial.
+
+## Baseline versus guided comparison
+
+The baseline reply proposed lockers and other changes without support from the four-week sample. With the specification and grounding pack, the guided reply identified the three weakest groups, cited the measured rates and ranked fixes using both feasibility and estimated savings. It still could not explain why Whitefield lunch orders were late or establish whether extra riders would improve delivery times without a trial.
