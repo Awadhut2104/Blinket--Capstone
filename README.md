@@ -144,7 +144,7 @@ Andheri recorded an average residual of **0.9345 minutes**, indicating that deli
 
 The underlying cause remains unknown and requires further investigation.
 
-Whitefield Lunch also requires a separate investigation because the proposed evening capacity intervention does not directly address its lunch-hour delivery delays.
+The synthetic data generator adds a queue delay at lunchtime in Whitefield. The order records alone cannot identify an operational cause. The proposed evening trial does not cover this lunch period.
 
 ### 3.5 Recommended Next Step
 
@@ -248,7 +248,7 @@ python code/part_c.py
 
 The required Python package versions are specified in [`requirements.txt`](requirements.txt).
 
-The analysis scripts are designed to regenerate all ten committed output files from the synthetic dataset. Compare the generated files with the committed outputs when checking reproducibility.
+A clean run with the versions above regenerated all ten output files. Their contents matched the text and tables displayed on GitHub. To check your own run from a clean checkout, run `git diff -- outputs/` and confirm that all ten files are present.
 
 ---
 
@@ -302,7 +302,7 @@ These replacements limit the influence of suspected data-entry errors while reta
 
 ### 7.5 Missing Delivery Times
 
-Removing 266 rows with blank delivery times leaves 8,734 observed outcomes and avoids introducing artificial delivery times that could bias the results.
+Part A excludes the 266 rows with a missing `delivery_min` value. The remaining 8,734 orders include the 23 median-corrected delivery times described above.
 
 The exclusion of missing outcomes may introduce selection bias if missingness is related to delivery performance.
 
@@ -486,7 +486,7 @@ Both the baseline and guided experiments were conducted using the free version o
 | Baseline experiment | Google Gemini (Free) | Business question alone |
 | Guided experiment | Google Gemini (Free) | Agent specification and grounding pack followed by the same business question |
 
-The original experiment records are available in the `agent/` directory.
+The original experiment records are available in the `agent/` directory. The [verification log](agent/verification_log.md) records 12 supported claims and one unsupported claim. It also explains the guided response count of 249 words containing letters or digits, or 260 whitespace-separated tokens including standalone symbols.
 
 ### 11.3 Additional Assistance
 
@@ -501,7 +501,7 @@ ChatGPT and Google Gemini assisted with drafting, editing, simplifying and revie
 - Reproducibility checks
 - GitHub commits
 
-ChatGPT also assisted with reviewing the consistency of the README against the repository, checking numerical references and improving Markdown formatting.
+ChatGPT (Codex) reviewed the repository, reran the analysis, compared the ten generated outputs with the published results, and prepared the final GitHub changes. These included narrowing the missing-value filter to `delivery_min`, clarifying the Whitefield finding, updating this README and adding `.gitignore`. The two recorded assistant experiments used free Google Gemini.
 
 ---
 
